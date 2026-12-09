@@ -1,0 +1,26 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		A10000000000000000000001 /* HandPilot.app */ = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000011; buildPhases = (A10000000000000000000002, A10000000000000000000003, A10000000000000000000004,); buildRules = (); dependencies = (); name = HandPilot; productName = HandPilot; productReference = A10000000000000000000005; productType = "com.apple.product-type.application"; };
+		A10000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000006,); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000004 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000005 /* HandPilot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HandPilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000006 /* main.swift in Sources */ = {isa = PBBuildFile; fileRef = A10000000000000000000007; };
+		A10000000000000000000007 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A10000000000000000000008 = {isa = PBXGroup; children = (A10000000000000000000009, A1000000000000000000000A,); sourceTree = "<group>"; };
+		A10000000000000000000009 /* Sources */ = {isa = PBXGroup; children = (A10000000000000000000007,); path = Sources/HandPilot; sourceTree = "<group>"; };
+		A1000000000000000000000A /* Products */ = {isa = PBXGroup; children = (A10000000000000000000005,); name = Products; sourceTree = "<group>"; };
+		A10000000000000000000010 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; }; buildConfigurationList = A10000000000000000000012; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = A10000000000000000000008; productRefGroup = A1000000000000000000000A; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000001,); };
+		A10000000000000000000011 /* Target config list */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000013, A10000000000000000000014,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000012 /* Project config list */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000015, A10000000000000000000016,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000013 /* Debug app */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_NSCameraUsageDescription = "HandPilot uses the camera to track hand movements on your Mac."; INFOPLIST_KEY_NSMicrophoneUsageDescription = "HandPilot listens for voice commands while enabled."; INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "HandPilot turns spoken commands into actions on your Mac."; MACOSX_DEPLOYMENT_TARGET = 12.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.HandPilot; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; }; name = Debug; };
+		A10000000000000000000014 /* Release app */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_NSCameraUsageDescription = "HandPilot uses the camera to track hand movements on your Mac."; INFOPLIST_KEY_NSMicrophoneUsageDescription = "HandPilot listens for voice commands while enabled."; INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "HandPilot turns spoken commands into actions on your Mac."; MACOSX_DEPLOYMENT_TARGET = 12.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.HandPilot; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; }; name = Release; };
+		A10000000000000000000015 /* Debug project */ = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 12.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Debug; };
+		A10000000000000000000016 /* Release project */ = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 12.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Release; };
+	};
+	rootObject = A10000000000000000000010;
+}

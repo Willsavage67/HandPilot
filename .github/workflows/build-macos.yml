@@ -1,0 +1,37 @@
+name: Build HandPilot for macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build app
+        run: >-
+          xcodebuild
+          -project HandPilot.xcodeproj
+          -scheme HandPilot
+          -configuration Release
+          -sdk macosx
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+
+      - name: Package app
+        run: ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Release/HandPilot.app HandPilot-macOS.zip
+
+      - name: Upload downloadable app
+        uses: actions/upload-artifact@v4
+        with:
+          name: HandPilot-macOS
+          path: HandPilot-macOS.zip
+          if-no-files-found: error
+          retention-days: 30
