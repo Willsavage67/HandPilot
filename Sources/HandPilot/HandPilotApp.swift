@@ -112,8 +112,8 @@ final class HandPilotController: ObservableObject {
         case "scroll down": scroll(-4)
         case "pause": stop()
         case "resume": Task { await start() }
-        case "swipe left": key(kVK_LeftArrow, modifiers: [.maskControl])
-        case "swipe right": key(kVK_RightArrow, modifiers: [.maskControl])
+        case "swipe left": key(CGKeyCode(kVK_LeftArrow), modifiers: [.maskControl])
+        case "swipe right": key(CGKeyCode(kVK_RightArrow), modifiers: [.maskControl])
         default: status = "Try: click, double click, right click, scroll up/down, swipe left/right, pause"
         }
     }
