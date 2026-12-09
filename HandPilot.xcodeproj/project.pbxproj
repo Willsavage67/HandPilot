@@ -9,7 +9,7 @@
 		A10000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000004 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000005 /* HandPilot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HandPilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000006 /* main.swift in Sources */ = {isa = PBBuildFile; fileRef = A10000000000000000000007; };
+		A10000000000000000000006 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007; };
 		A10000000000000000000007 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		A10000000000000000000008 = {isa = PBXGroup; children = (A10000000000000000000009, A1000000000000000000000A,); sourceTree = "<group>"; };
 		A10000000000000000000009 /* Sources */ = {isa = PBXGroup; children = (A10000000000000000000007,); path = Sources/HandPilot; sourceTree = "<group>"; };
