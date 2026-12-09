@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -30,10 +30,14 @@ jobs:
       - name: Package app
         run: ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Release/HandPilot.app HandPilot-macOS.zip
 
-      - name: Upload downloadable app
-        uses: actions/upload-artifact@v4
-        with:
-          name: HandPilot-macOS
-          path: HandPilot-macOS.zip
-          if-no-files-found: error
-          retention-days: 30
+      - name: Publish latest build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest HandPilot-macOS.zip --clobber
+          else
+            gh release create latest HandPilot-macOS.zip \
+              --title "HandPilot latest build" \
+              --notes "Automatically built from the latest commit on main."
+          fi

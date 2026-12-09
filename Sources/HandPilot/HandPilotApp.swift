@@ -28,6 +28,8 @@ final class HandPilotController: ObservableObject {
     @Published var status = "Ready when you are"
     @Published var lastCommand = "—"
     @Published var handDetected = false
+    @Published var pointerPosition = "Move your index finger to see the pointer"
+    @Published var updateStatus = "Checking for updates…"
 
     let camera = HandCamera()
     private let voice = VoiceCommands()
@@ -54,6 +56,34 @@ final class HandPilotController: ObservableObject {
         accessibilityReady = AXIsProcessTrusted()
         isRunning = true
         status = accessibilityReady ? "Listening and tracking" : "Enable Accessibility to control other apps"
+    }
+
+    func checkForUpdates() async {
+        let url = URL(string: "https://github.com/Willsavage67/HandPilot/releases/download/latest/HandPilot-macOS.zip")!
+        var head = URLRequest(url: url)
+        head.httpMethod = "HEAD"
+        do {
+            let (_, response) = try await URLSession.shared.data(for: head)
+            guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
+                updateStatus = "Update check unavailable"
+                return
+            }
+            let marker = response.value(forHTTPHeaderField: "ETag") ?? response.value(forHTTPHeaderField: "Last-Modified") ?? "latest"
+            let defaults = UserDefaults.standard
+            guard defaults.string(forKey: "downloadedUpdateMarker") != marker else {
+                updateStatus = "Up to date"
+                return
+            }
+            let (temporaryURL, _) = try await URLSession.shared.download(from: url)
+            let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
+            let destination = downloads.appendingPathComponent("HandPilot-macOS.zip")
+            try? FileManager.default.removeItem(at: destination)
+            try FileManager.default.moveItem(at: temporaryURL, to: destination)
+            defaults.set(marker, forKey: "downloadedUpdateMarker")
+            updateStatus = "New build downloaded to Downloads"
+        } catch {
+            updateStatus = "Update check unavailable"
+        }
     }
 
     func stop() {
@@ -84,10 +114,12 @@ final class HandPilotController: ObservableObject {
 
     private func handleHand(point: CGPoint, pinch: Bool, detected: Bool) {
         handDetected = detected
-        guard isRunning, accessibilityReady else { return }
+        guard isRunning else { return }
         if detected {
             let screen = NSScreen.screens.first?.frame ?? .zero
             let eventPoint = CGPoint(x: point.x * screen.width, y: (1 - point.y) * screen.height)
+            pointerPosition = "Pointer: \(Int(eventPoint.x)), \(Int(eventPoint.y))"
+            guard accessibilityReady else { return }
             postMouse(.mouseMoved, at: eventPoint)
             if pinch && !pinchDown {
                 postMouse(.leftMouseDown, at: eventPoint)
@@ -169,6 +201,16 @@ struct ControlPanel: View {
                 Spacer()
                 Label(controller.lastCommand, systemImage: "mic")
             }.font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Image(systemName: "cursorarrow")
+                Text(controller.pointerPosition).monospacedDigit()
+                Spacer()
+            }
+            .font(.caption)
+            .foregroundStyle(controller.handDetected ? .indigo : .secondary)
+            .padding(.vertical, 7)
+            .padding(.horizontal, 10)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
             GroupBox("Try these together") {
                 VStack(alignment: .leading, spacing: 8) {
                     command("Move index finger", "Move the pointer across any app")
@@ -186,11 +228,15 @@ struct ControlPanel: View {
                     Button("Request Accessibility access") { controller.requestAccessibility() }
                 }.font(.caption).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
             }
+            Text(controller.updateStatus)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
             Spacer(minLength: 0)
             Text("Hand position stays on your Mac. Keep this window nearby to pause at any time.")
                 .font(.caption2).foregroundStyle(.secondary)
         }
         .padding(20)
+        .task { await controller.checkForUpdates() }
     }
     private func command(_ title: String, _ detail: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
@@ -235,11 +281,13 @@ final class HandCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
         do {
             try VNImageRequestHandler(cvPixelBuffer: buffer, orientation: .up).perform([request])
             guard let hand = request.results?.first,
-                  let index = try? hand.recognizedPoint(.indexTip),
-                  let thumb = try? hand.recognizedPoint(.thumbTip), index.confidence > 0.35, thumb.confidence > 0.35 else {
+                  let index = try? hand.recognizedPoint(.indexTip), index.confidence > 0.15 else {
                 onHand?(.zero, false, false); return
             }
-            let pinch = hypot(index.location.x - thumb.location.x, index.location.y - thumb.location.y) < 0.07
+            let thumb = try? hand.recognizedPoint(.thumbTip)
+            let pinch = thumb.map {
+                $0.confidence > 0.15 && hypot(index.location.x - $0.location.x, index.location.y - $0.location.y) < 0.10
+            } ?? false
             onHand?(CGPoint(x: index.location.x, y: index.location.y), pinch, true)
         } catch { onHand?(.zero, false, false) }
     }
